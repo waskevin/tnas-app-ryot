@@ -1,9 +1,6 @@
 services:
   ryot:
-    image: 
-ignisda/ryot
-:
-sha-ce5f2a9
+    image: ignisda/ryot:sha-ce5f2a9
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
