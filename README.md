@@ -4,7 +4,7 @@ TOS 应用仓库说明：ryot 的容器化部署与应用中心打包准备。
 
 ## 应用简介
 
-ryot 是一个可在自有 NAS 上运行的容器应用。
+Ryot（Roll Your Own Tracker）是用于追踪媒体消费、健身和个人生活数据的自托管 Web 应用。
 
 - 上游项目：https://github.com/ignisda/ryot
 - Docker 镜像：ignisda/ryot:sha-ce5f2a9
@@ -22,14 +22,18 @@ ryot 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name ryot --restart unless-stopped -e TZ=Asia/Shanghai ignisda/ryot:sha-ce5f2a9
+docker compose up -d
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+Web UI 监听容器 8000 端口，TOS 映射到 10192。首次启动会执行 PostgreSQL 数据库迁移。
+
+`SERVER_ADMIN_ACCESS_TOKEN` 仅用于管理接口，请在部署时替换示例值；不要把真实令牌提交到仓库。
 
 ## 配置与数据
 
-- 配置项以官方镜像文档为准。
+- `DATABASE_URL` 连接 compose 内的 PostgreSQL 服务。
+- PostgreSQL 数据持久化在 `postgres_storage` 卷（`/var/lib/postgresql/data`）。
+- 配置项以[上游快速开始说明](https://github.com/IgnisDa/ryot#quick-start)为准。
 - 不在仓库、镜像或 compose 文件中写入密码、令牌和私钥。
 - 数据卷使用持久化目录，卸载时按用户选择保留或删除。
 
@@ -38,7 +42,7 @@ docker run -d --name ryot --restart unless-stopped -e TZ=Asia/Shanghai ignisda/r
 - 来源：上游项目和 Docker Hub 镜像。
 - 版本：固定版本标签，变更时更新说明。
 - 权限：默认不使用 privileged 和 host network。
-- 许可证：以 ryot 上游项目许可证为准。
+- 许可证：GPL-3.0（以 ryot 上游项目为准）。
 - 本仓库仅包含 TerraMaster 应用说明与打包准备文件，不代表已提交 TerraMaster 审核。
 
 ## 相关链接
