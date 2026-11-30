@@ -49,7 +49,6 @@ Web UI 监听容器 8000 端口，TOS 映射到 10192。首次启动会执行 Po
 - 上游：https://github.com/ignisda/ryot
 - 镜像：https://hub.docker.com/r/ignisda/ryot
 
-
 ## 仓库文件
 
 - README.md：项目说明与双架构部署说明。
